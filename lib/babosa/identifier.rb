@@ -188,6 +188,7 @@ module Babosa
     def truncate_bytes!(max)
       truncate!(max)
       chop! until bytesize <= max
+      to_s
     end
 
     # Replaces whitespace with dashes ("-").
