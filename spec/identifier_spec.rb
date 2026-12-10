@@ -117,6 +117,12 @@ describe Babosa::Identifier do
       expect("üa".to_slug.truncate_bytes(100)).to eql("üa")
       expect("üéøá".to_slug.truncate_bytes(3)).to eql("ü")
     end
+
+    it "should return the truncated string from the bang method" do
+      expect("üa".to_slug.truncate_bytes!(2)).to eql("ü")
+      expect("abcdef".to_slug.truncate_bytes!(3)).to eql("abc")
+      expect("üa".to_slug.truncate_bytes!(1)).to eql("")
+    end
   end
 
   describe "#truncate" do
