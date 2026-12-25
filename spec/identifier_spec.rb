@@ -101,6 +101,12 @@ describe Babosa::Identifier do
     it "should work with emoji chars" do
       expect("Emojis on slug 😋".to_slug.normalize).to eql("emojis-on-slug-😋")
     end
+
+    it "should keep vowel signs and digits of non-Latin scripts" do
+      expect("हिन्दी समाचार".to_slug.normalize).to eql("हिन्दी-समाचार")
+      expect("ภาษาไทยที่นี่".to_slug.normalize).to eql("ภาษาไทยที่นี่")
+      expect("٣٤".to_slug.normalize).to eql("٣٤")
+    end
     
     context "with to_ascii option" do
       it "should approximate and strip non ascii" do
