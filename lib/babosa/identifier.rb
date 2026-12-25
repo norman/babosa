@@ -107,10 +107,10 @@ module Babosa
     #
     # @return String
     def word_chars!
-      # `^\p{letter}` = Any non-Unicode letter
+      # `^\p{letter}\p{mark}\p{digit}` = Anything other than a Unicode letter, combining mark or digit
       # `&&` = add the following character class
       # `[^ _\n\r\p{Extended_Pictographic}]` = Anything other than space, underscore, newline, linefeed or emojis
-      gsub!(/[[^\p{letter}]&&[^ \d_\-\n\r\p{Extended_Pictographic}]]/, "")
+      gsub!(/[[^\p{letter}\p{mark}\p{digit}]&&[^ _\-\n\r\p{Extended_Pictographic}]]/, "")
       to_s
     end
 
